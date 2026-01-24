@@ -1,11 +1,37 @@
 # Задание 2.
 
-
 ## Подготовка рабочей станции
 
-Скачать образ [тестируемого приложения](https://github.com/yandex-practicum/scaletestapp/pkgs/container/scaletestapp):
+1. Запустить minikune
 ```
-docker pull ghcr.io/yandex-practicum/scaletestapp:sha256-eff20ae3ae2d596375f9ed6d612a78d149a35a66cd2907ea90d7175ca918c993.sig
+minikube start --addons=metrics-server 
 ```
+
+2. Пробросить порт к приложению:
+```
+minikube service scaletestapp-svc --url 
+```
+
+3. Запустить locust:
+```
+locust -f ./Task2/locust.py
+```
+
+4. Указать проброшенный урл как host. Запустить locust-тест.
+
+5. Открыть дашборд
+```
+minikube dashboard 
+```
+
+## Решение
+
+![scaling log](/Task2/t2-screen1.png)
+
+![scaling log](/Task2/t2-screen2.png)
+
+![scaling log](/Task2/t2-screen3.png)
+
+
 
 
