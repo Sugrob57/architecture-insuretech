@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment                                         
+metadata:
+  name: scaletestapp-deploy
+spec:
+  replicas: 1         
+  selector:
+    matchLabels:
+      app: scaletestapp
+  template:                                               
+    metadata:
+      labels:
+        app: scaletestapp
+    spec:                                                
+      containers:
+        - image: ghcr.io/yandex-practicum/scaletestapp
+          name: scaletestapp                            
+          ports:
+            - containerPort: 80
+          resources:
+            limits:
+              memory: "10Mi"
